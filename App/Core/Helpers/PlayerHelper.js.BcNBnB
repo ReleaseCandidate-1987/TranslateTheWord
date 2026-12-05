@@ -1,0 +1,66 @@
+function shoot( ) {
+    reduceAmmo();
+    const point = world.mapFromItem(aimArea, aimArea.mouseX, aimArea.mouseY );
+    const worldItem = world.childAt(point.x, point.y);
+
+    if ( !worldItem || !(worldItem instanceof WorldItem) )
+        return;
+
+    if ( !worldItem.hitsImage(point) )
+        return;
+
+    worldItem.reduceHealth( player.weapon.attackPower );
+
+    if ( !worldItem.defeated )
+        return;
+
+    // Buchstaben prüfen.
+    if ( worldItem instanceof Letter ) {
+        // Wird ein Buchstabe gefunden, welcher im Wort auftaucht
+        if ( gameData.registerLetterHit( worldItem.letter ) ) {
+            // console.log("Player", worldItem.letter)
+            // console.log("Player", gameData.currentWord.word.toUpperCase())
+            increaseExp();
+        }
+    }
+
+    if (  worldItem instanceof DroppableBox ) {
+        collectItem( worldItem.dropItem() );
+    }
+}
+
+function increaseExp( value = 50 ) {
+    if ( player.progress.exp >= player.progress.maxExp )
+        return;
+    player.progress.exp += value
+}
+
+function collectItem( droppedItem ) {
+    if ( !droppedItem )
+        return;
+
+    switch( droppedItem.dropType ) {
+    case DroppableBox.AmmoDrop:
+        addAmmo(droppedItem.amount);
+        break;
+    case DroppableBox.ExpDrop:
+        increaseExp(droppedItem.amount);
+        break;
+    }
+}
+
+function reduceAmmo( ) {
+    if ( player.weapon.ammoEmpty )
+        return;
+    --player.weapon.ammo;
+    --player.weapon.ammoTotal;
+}
+
+function reload() {
+    player.weapon.ammo = Math.min( player.weapon.ammoCapacity, player.weapon.ammoTotal )
+}
+
+function addAmmo( amount ) {
+    player.weapon.ammoTotal = Math.min(player.weapon.maxAmmo, player.weapon.ammoTotal + amount)
+}
+

@@ -1,0 +1,155 @@
+import QtQuick
+import QtQuick.Controls
+import "../../Controls"
+
+WorldInteractiveItem {
+    id: droppableBox
+
+    startScale: 0.75 + Math.random() * 0.25
+
+    enum DropType {
+        AmmoDrop, ExpDrop
+    }
+
+    backgroundSource: Isometrics.dropbox_01
+    property int dropType: DroppableBox.AmmoDrop
+    property var dropTable: []
+    property bool hasDropped: false
+    property url iconSource: Icons.bullets
+
+    function dropItem(  ) {
+        if ( hasDropped )
+            return null;
+
+        hasDropped = true;
+
+        let totalWeight = 0;
+
+        for ( const entry of dropTable )
+            totalWeight += entry.weight;
+
+        let roll = Math.random() * totalWeight;
+
+        for ( const entry of dropTable ) {
+
+            if ( roll < entry.weight ) {
+                const droppedItem = { dropType: entry.dropType, dropName: entry.dropName, amount: entry.amount };
+                spawnDrop(droppedItem)
+                return droppedItem;
+            }
+            roll -= entry.weight;
+        }
+        return null;
+    }
+
+    function spawnDrop( droppedItem ) {
+        const position = droppableBox.mapToItem(world, droppableBox.width / 2, droppableBox.height / 2);
+
+        dropLabel.createObject( world, {
+                                   dropName: droppedItem.dropName,
+                                   dropPosition: position,
+                                   z: 100
+                               })
+    }
+
+    contentItem: Item {
+        id: faceLayout
+        opacity: 0.75
+        property int faceWidth: (droppableBox.width / 2) - droppableBox.padding * 2
+        property real faceHeight: (droppableBox.height / 2) - droppableBox.padding * 2
+
+        property real shearY: faceHeight / Math.max(1, droppableBox.width)
+        property real shearX: droppableBox.width / Math.max(1, droppableBox.height)
+
+        CColorImage {
+            source: droppableBox.iconSource
+
+            width: faceLayout.faceWidth
+            height: faceLayout.faceHeight
+            y: (droppableBox.height / 4) - droppableBox.padding
+            x: droppableBox.padding
+            transform: Matrix4x4 {
+                matrix: Qt.matrix4x4(
+                            1, 1, 0, 0,
+                            -0.5, 0.5, 0, 0,
+                            0, 0, 1, 0,
+                            0, 0, 0, 1,
+                            )
+            }
+        }
+
+
+        CColorImage {
+            source: droppableBox.iconSource
+            sourceSize: Qt.size(width, height)
+            width: faceLayout.faceWidth
+            height: faceLayout.faceHeight
+            y: (droppableBox.height / 4) +  droppableBox.padding / 2
+            transform: Matrix4x4 {
+                matrix: Qt.matrix4x4(
+                            1, 0, 0, 0,
+                            0.5, 1, 0, 0,
+                            0, 0, 1, 0,
+                            0, 0, 0, 1,
+                            )
+            }
+        }
+
+        CColorImage {
+            source: droppableBox.iconSource
+            sourceSize: Qt.size(width, height)
+            width: faceLayout.faceWidth
+            height: faceLayout.faceHeight
+            x: droppableBox.width / 2
+            y: (droppableBox.height / 2) -   droppableBox.padding / 2
+            transform: Matrix4x4 {
+                matrix: Qt.matrix4x4(
+                            1, 0, 0, 0,
+                            -0.5, 1, 0, 0,
+                            0, 0, 1, 0,
+                            0, 0, 0, 1,
+                            )
+            }
+        }
+
+    }
+
+    Component {
+        id: dropLabel
+
+        COutlineLabel {
+            id: label
+
+            required property string dropName
+            required property point dropPosition
+
+            text: dropName
+            x: dropPosition.x + width / 2
+
+            readonly property real groundY: worldData.groundY - height
+            readonly property real startY: dropPosition.y - height / 2
+            property real fallProgress: 0
+            property real bounceHeight: 0
+
+            y: startY + ( groundY - startY ) * fallProgress - bounceHeight
+
+            DropAnimation { target: label }
+
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

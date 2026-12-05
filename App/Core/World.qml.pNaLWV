@@ -1,0 +1,126 @@
+import QtQuick
+import QtQuick.Controls.Basic
+
+import "../Controls"
+import "WorldItems"
+import "Helpers/WorldHelper.js" as WorldHelper
+import "Helpers/Utils.js" as Utils
+
+Item {
+    id: world
+    enabled: gameData.running
+    width: worldData.width
+    height: worldData.height
+    x: player.gazeX
+    y: player.gazeY + player.recoilOffsetY
+    
+    transform: Scale {
+        origin.x: player.lookAtPoint.x - world.x
+        origin.y: player.lookAtPoint.y - world.y + player.recoilOffsetY + player.attributes.breathZoom
+        xScale: player.aimZoom
+        yScale: player.aimZoom
+    }
+
+    property Item dissolves: Item{
+        parent: world; width: 0; height: 0; clip: false; z: 1
+    }
+
+
+    WorldBackground { id: worldBackground }
+    Rectangle {
+        height: Math.min(parent.height - worldGround.height)
+        width: parent.width
+        opacity: 0.5
+        z: 100
+        WorldItem {
+            x: 300
+            y: 300
+            z: 100
+            baseWidth: 2500
+            baseHeight: 1500
+            parent: world
+            backgroundSource: ItemImages.clouds[0]
+        }
+
+    }
+    WorldGround { id: worldGround }
+
+
+
+
+        
+    FrameAnimation {
+        id: fallAnimation
+        running: gameData.running
+        
+        property real timeUntilSpawnLetter: 2.0
+        property real timeUntilSpawnDropItem: 2.0
+        
+        onTriggered: {
+            const deltaTime = fallAnimation.frameTime;
+            
+            timeUntilSpawnLetter -= deltaTime;
+
+            if ( timeUntilSpawnLetter <= 0 ) {
+                WorldHelper.spawnLetter();
+                timeUntilSpawnLetter = worldData.spawnLetterIntervall;
+            }
+
+            const children = world.children
+            for ( let i = children.length - 1; i >= 0; --i ) {
+                const control = children[i];
+                if ( control instanceof Letter )
+                    control.fall(deltaTime)
+            }
+
+            timeUntilSpawnDropItem -= deltaTime;
+            if ( timeUntilSpawnDropItem <= 0 ) {
+                WorldHelper.spawnDroppableItems();
+                timeUntilSpawnDropItem = 2.0
+            }
+        }
+    }
+
+    Component { id: letterComponent; Letter { } }
+    Component { id: ammoBoxComponent; AmmoBox { } }
+    Component { id: expBoxComponent; ExpBox { } }
+
+    Repeater {
+        model: 20
+        Rectangle {
+            border.color: "white"
+            border.width: 1
+            color: Theme.transparent
+            width: 100
+            height: world.height
+            x: index * 100
+            opacity: 0.25
+        }
+    }
+    Repeater {
+        model: 20
+        Rectangle {
+            border.color: "magenta"
+            border.width: 1
+            color: Theme.transparent
+            width: world.width
+            height: 100
+            y: index * 100
+            opacity: 0.25
+        }
+    }
+
+    // Item {
+    //     width: world.width
+    //     height: world.height
+    //     x: -player.cameraX * 1.5
+    //     y: player.cameraY * 0.25
+    
+    //     Image {
+    //         width: parent.width
+    //         height: 300
+    //         y: worldData.height - height - parent.y
+    //         source: Images.backgroundImage
+    //     }
+    // }
+}

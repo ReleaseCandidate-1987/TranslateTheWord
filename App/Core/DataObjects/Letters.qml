@@ -1,0 +1,31 @@
+pragma Singleton
+import QtQuick
+
+QtObject {
+    readonly property url letterA: Qt.resolvedUrl("../../../assets/images/letters/Letter_A.png")
+    readonly property url letterB: Qt.resolvedUrl("../../../assets/images/letters/Letter_B.png")
+    readonly property url letterC: Qt.resolvedUrl("../../../assets/images/letters/Letter_C.png")
+    readonly property url letterD: Qt.resolvedUrl("../../../assets/images/letters/Letter_D.png")
+    readonly property url letterE: Qt.resolvedUrl("../../../assets/images/letters/Letter_E.png")
+    readonly property url letterF: Qt.resolvedUrl("../../../assets/images/letters/Letter_F.png")
+    readonly property url letterG: Qt.resolvedUrl("../../../assets/images/letters/Letter_G.png")
+    readonly property url letterH: Qt.resolvedUrl("../../../assets/images/letters/Letter_H.png")
+    readonly property url letterI: Qt.resolvedUrl("../../../assets/images/letters/Letter_I.png")
+    readonly property url letterJ: Qt.resolvedUrl("../../../assets/images/letters/Letter_J.png")
+    readonly property url letterK: Qt.resolvedUrl("../../../assets/images/letters/Letter_K.png")
+    readonly property url letterL: Qt.resolvedUrl("../../../assets/images/letters/Letter_L.png")
+    readonly property url letterM: Qt.resolvedUrl("../../../assets/images/letters/Letter_M.png")
+    readonly property url letterN: Qt.resolvedUrl("../../../assets/images/letters/Letter_N.png")
+    readonly property url letterO: Qt.resolvedUrl("../../../assets/images/letters/Letter_O.png")
+    readonly property url letterP: Qt.resolvedUrl("../../../assets/images/letters/Letter_P.png")
+    readonly property url letterQ: Qt.resolvedUrl("../../../assets/images/letters/Letter_Q.png")
+    readonly property url letterR: Qt.resolvedUrl("../../../assets/images/letters/Letter_R.png")
+    readonly property url letterS: Qt.resolvedUrl("../../../assets/images/letters/Letter_S.png")
+    readonly property url letterT: Qt.resolvedUrl("../../../assets/images/letters/Letter_T.png")
+    readonly property url letterU: Qt.resolvedUrl("../../../assets/images/letters/Letter_U.png")
+    readonly property url letterV: Qt.resolvedUrl("../../../assets/images/letters/Letter_V.png")
+    readonly property url letterW: Qt.resolvedUrl("../../../assets/images/letters/Letter_W.png")
+    readonly property url letterX: Qt.resolvedUrl("../../../assets/images/letters/Letter_X.png")
+    readonly property url letterY: Qt.resolvedUrl("../../../assets/images/letters/Letter_Y.png")
+    readonly property url letterZ: Qt.resolvedUrl("../../../assets/images/letters/Letter_Z.png")
+}

@@ -1,0 +1,39 @@
+import QtQuick
+import QtQuick.Controls.Basic
+
+import "../Controls"
+
+CPane {
+    id: playField
+    anchors.fill: parent
+    width: Theme.width
+    height: Theme.height
+
+    COutlineLabel {
+        id: cOutlineLabel
+        y: 346
+        height: 190
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.leftMargin: 41
+        anchors.rightMargin: 46
+        font.pointSize: 112
+        font.family: Fonts.family
+        font.bold: true
+    }
+
+    COutlineButton {
+        id: control
+        y: 641
+        height: 85
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.leftMargin: 94
+        anchors.rightMargin: 128
+        Component.onCompleted: console.log(height, width)
+    }
+
+
+
+
+}

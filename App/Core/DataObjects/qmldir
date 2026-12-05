@@ -1,0 +1,13 @@
+singleton Images 1.0 Images.qml
+singleton ItemImages 1.0 ItemImages.qml
+ImageCache 1.0 ImageCache.qml
+GameData 1.0 GameData.qml
+singleton Letters 1.0 Letters.qml
+PlayerAttributes 1.0 PlayerAttributes.qml
+PlayerInventory 1.0 PlayerInventory.qml
+PlayerProgress 1.0 PlayerProgress.qml
+PlayerWeapon 1.0 PlayerWeapon.qml
+singleton Sprites 1.0 Sprites.qml
+WorldData 1.0 WorldData.qml
+
+import App.Core.Models

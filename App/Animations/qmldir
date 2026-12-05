@@ -1,0 +1,6 @@
+BlinkAnimation 1.0 BlinkAnimation.qml
+DropAnimation 1.0 DropAnimation.qml
+HardScaleAnimation 1.0 HardScaleAnimation.qml
+HitAnimation 1.0 HitAnimation.qml
+RecoilAnimation 1.0 RecoilAnimation.qml
+PulseAnimation 1.0 PulseAnimation.qml
